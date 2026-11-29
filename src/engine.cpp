@@ -87,8 +87,11 @@ Engine::Engine(QObject *parent)
     connect(m_presenceTimer, &QTimer::timeout, this, &Engine::pollPresence);
     m_presenceTimer->start();
 #ifdef Q_OS_LINUX
-    // never leave an orphaned baresip behind if KSipPhone dies
-    m_proc.setChildProcessModifier([] { ::prctl(PR_SET_PDEATHSIG, SIGTERM); });
+    // never leave an orphaned baresip behind if KSipPhone dies. SIGKILL, not SIGTERM: on SIGTERM
+    // baresip shuts down gracefully (unregisters first) and that hangs for good when no transport
+    // is usable (seen 2026-11-29: orphan left after a start before the network was up). A normal
+    // quit still goes through Engine::stop() (quit command, terminate, kill).
+    m_proc.setChildProcessModifier([] { ::prctl(PR_SET_PDEATHSIG, SIGKILL); });
 #endif
     connect(&m_proc, &QProcess::readyRead, this, [this] {
         const auto out = QString::fromUtf8(m_proc.readAll()).trimmed();
@@ -205,6 +208,11 @@ bool Engine::writeConfig(QString *dir)
         conf += "module\t\t\twebrtc_aec" + ext + "\n";
     for (const char *m : {"menu", "mwi", "contact", "presence", "ctrl_tcp"})
         conf += QByteArray("module_app\t\t") + m + ext + "\n";
+    // netroam: on network changes (e.g. KSipPhone started at login before the LAN had addresses)
+    // rebind the SIP transports and re-register; without it registration fails for good with
+    // "Protocol not supported" because no transport was bound at startup
+    if (Codecs::moduleAvailable(QStringLiteral("netroam")))
+        conf += "module_app\t\tnetroam" + ext + "\n";
     conf += "ctrl_tcp_listen\t\t127.0.0.1:" + QByteArray::number(m_port) + "\n"
             "ringback_disabled\tno\n";
     cfg.write(conf);
