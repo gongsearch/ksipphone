@@ -90,6 +90,27 @@ for s in tel sip sips callto; do xdg-mime default io.github.gongsearch.KSipPhone
 
 Autostart (hidden in the tray): add `ksipphone --minimized` in *System Settings → Autostart*.
 
+### Bundled baresip, AMR-WB and EVS
+
+`-DKSIPPHONE_BUNDLE_BARESIP=ON` builds a private static baresip and installs it with KSipPhone
+(for distributions whose baresip is too old or lacks codecs). It includes AMR and AMR-WB
+(OpenCORE and VisualOn, built static; `-DKSIPPHONE_BUNDLE_AMR=OFF` to leave them out).
+
+EVS (3GPP Enhanced Voice Services, up to full band) is **optional and off by default**, for your own use
+only: the codec is the 3GPP reference implementation (TS 26.443), which is not open-source licensed,
+and EVS is covered by patents. Do not enable it for packages you distribute. Download the
+floating-point package yourself (e.g. `26443-j00.zip` from
+https://www.3gpp.org/ftp/Specs/archive/26_series/26.443/) and build with:
+
+```sh
+cmake -S . -B build -DKSIPPHONE_BUNDLE_BARESIP=ON -DKSIPPHONE_BUNDLE_EVS=ON \
+      -DKSIPPHONE_EVS_RI_ZIP=/path/to/26443-j00.zip
+```
+
+EVS then appears in *Settings → Codecs*. The module (`baresip-modules/evs/`) sends one 24.4 kbit/s
+frame per packet (Compact format, Header-Full when the peer declares `hf-only=1`, limited by the
+peer's `br`/`bw`) and receives both formats, several frames per packet and EVS AMR-WB IO.
+
 ## Configuration
 
 Everything is set in the settings dialog (gear icon) and stored in `~/.config/ksipphonerc`;

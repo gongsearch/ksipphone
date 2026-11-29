@@ -20,6 +20,8 @@
 QList<CodecInfo> Codecs::catalogue()
 {
     return {
+        // only listed when baresip registers it (optional build with the 3GPP reference implementation)
+        {QStringLiteral("EVS"), QStringLiteral("EVS/48000/1"), QStringLiteral("evs"), i18n("EVS (Full-HD)"), i18n("EVS – super-wideband/full-band voice of VoLTE networks")},
         {QStringLiteral("G722"), QStringLiteral("G722/16000/1"), QStringLiteral("g722"), i18n("G.722 (HD)"), i18n("G.722 – HD voice (16 kHz)")},
         {QStringLiteral("opus"), QStringLiteral("opus/48000/2"), QStringLiteral("opus"), i18n("Opus (HD)"), i18n("Opus – HD voice, low bandwidth")},
         {QStringLiteral("AMR-WB"), QStringLiteral("AMR-WB/16000/1"), QStringLiteral("amr"), i18n("AMR-WB (HD)"), i18n("AMR-WB (G.722.2) – HD voice of mobile networks")},

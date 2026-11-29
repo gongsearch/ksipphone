@@ -1,0 +1,7 @@
+evs_ri_enc_new
+evs_ri_enc_free
+evs_ri_encode
+evs_ri_dec_new
+evs_ri_dec_free
+evs_ri_decode
+evs_ri_primary_ft
