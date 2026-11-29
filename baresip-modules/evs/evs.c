@@ -9,7 +9,9 @@
  *   RTP clock 16 kHz (TS 26.445 A.1), 20 ms frames
  * - sending: one EVS Primary frame per packet, Compact format (A.2.3.1), Header-Full if the peer
  *   declared hf-only=1; bit-rate and bandwidth limited by the peer's br/br-recv and bw/bw-recv
- *   (default 24.4 kbit/s, up to full band)
+ *   (default 24.4 kbit/s, SWB; full band only if the peer declares it in bw / bw-recv: Asterisk passes
+ *   EVS through without forwarding the bandwidth restriction of the other leg, and VoLTE networks
+ *   negotiate up to SWB)
  * - receiving: Compact and Header-Full, several frames per packet, EVS Primary and AMR-WB IO,
  *   concealment of lost packets by the decoder
  * - not implemented: CMR (requests from the peer are ignored), DTX, channel-aware mode
@@ -27,7 +29,7 @@ enum {
 	SRATE = 48000,
 	FRAME_SAMPLES = SRATE / 50,
 	DEFAULT_BITRATE = 24400,
-	DEFAULT_BANDWIDTH = 3, /* FB (limited by the peer's bw / bw-recv) */
+	DEFAULT_BANDWIDTH = 2, /* SWB; FB only when the peer declares it */
 };
 
 struct auenc_state {
@@ -112,11 +114,7 @@ static int encode_update(struct auenc_state **aesp, const struct aucodec *ac, st
 			}
 		}
 		if (fmt_param_get(&pl, "bw-recv", &v) || fmt_param_get(&pl, "bw", &v)) {
-			const int w = fmtp_bandwidth(&v);
-
-			if (w < bandwidth) {
-				bandwidth = w;
-			}
+			bandwidth = fmtp_bandwidth(&v); /* the highest bandwidth the peer accepts */
 		}
 	}
 	st = mem_zalloc(sizeof(*st), enc_destructor);

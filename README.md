@@ -108,8 +108,9 @@ cmake -S . -B build -DKSIPPHONE_BUNDLE_BARESIP=ON -DKSIPPHONE_BUNDLE_EVS=ON \
 ```
 
 EVS then appears in *Settings → Codecs*. The module (`baresip-modules/evs/`) sends one 24.4 kbit/s
-frame per packet (Compact format, Header-Full when the peer declares `hf-only=1`, limited by the
-peer's `br`/`bw`) and receives both formats, several frames per packet and EVS AMR-WB IO.
+frame per packet, super-wideband (full band only if the peer declares it in `bw`), Compact format
+(Header-Full when the peer declares `hf-only=1`), limited by the peer's `br`/`bw`; it receives both
+formats, several frames per packet and EVS AMR-WB IO.
 
 ## Configuration
 
