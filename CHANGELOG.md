@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.1.2 – 2026-11-30
+
+- The codec badge shows the codec: a green "HD G.722", "HD Opus", "HD AMR-WB", "HD EVS" for wideband calls, the name (e.g. "G.711") otherwise
+- AMR and AMR-WB in the packages with bundled baresip (.deb, AppImage, Windows, macOS) and the Flatpak build
+- Re-registers by itself after network changes, e.g. when KSipPhone starts at login before the network is up (failed for good before)
+- A leftover baresip of the previous instance no longer survives a restart
+- For your own builds only: optional EVS codec (`-DKSIPPHONE_BUNDLE_EVS=ON` with the 3GPP reference code you download yourself; not in any released package), super-wideband by default
+
 ## 1.1.1 – 2026-11-26
 
 - "Back" during a consultation (attended transfer) hangs up the consultation and returns to the waiting caller (did nothing before)
