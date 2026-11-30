@@ -681,20 +681,40 @@ void Engine::queryCodec(int attempt)
 {
     if (m_callState != CallState::Established)
         return;
-    // "callstat" prints the audio stream incl. the codec; pick the first known codec name.
+    // "callstat" prints the call incl. the audio stream. The codec in use is the one after "encode:" (what we
+    // send); the text also lists other formats (SDP), so "the first known name anywhere" could pick a wrong one -
+    // e.g. "opus" for an EVS call, as EVS was missing from the list. Fallback: the first known codec name.
     send(QStringLiteral("callstat"), [this, attempt](bool, const QString &out) {
-        static const QStringList known = {QStringLiteral("G722"), QStringLiteral("opus"), QStringLiteral("PCMA"),
-                                          QStringLiteral("PCMU"), QStringLiteral("L16"), QStringLiteral("G726"),
-                                          QStringLiteral("GSM"), QStringLiteral("G729"), QStringLiteral("AMR-WB"),
-                                          QStringLiteral("AMR")};
-        int best = -1;
+        static const QStringList known = {QStringLiteral("EVS"), QStringLiteral("G722"), QStringLiteral("opus"),
+                                          QStringLiteral("PCMA"), QStringLiteral("PCMU"), QStringLiteral("L16"),
+                                          QStringLiteral("G726"), QStringLiteral("GSM"), QStringLiteral("G729"),
+                                          QStringLiteral("AMR-WB"), QStringLiteral("AMR")};
+        // baresip audio_debug(): " tx:   encode: EVS 16000Hz/1ch ptime=20ms S16LE" (aucodec_print: name, rate, ch)
+        static const QRegularExpression encode(QStringLiteral("encode:\\s*([A-Za-z0-9-]+)[\\s/]"));
         QString codec;
-        for (const QString &k : known) {
-            const int i = out.indexOf(k, 0, Qt::CaseInsensitive);
-            if (i >= 0 && (best < 0 || i < best)) {
-                best = i;
-                codec = k;
+        const QRegularExpressionMatch m = encode.match(out);
+        if (m.hasMatch()) {
+            const QString name = m.captured(1);
+            for (const QString &k : known) {
+                if (name.compare(k, Qt::CaseInsensitive) == 0) {
+                    codec = k;
+                    break;
+                }
             }
+            if (codec.isEmpty())
+                codec = name; // a codec we have no special name for: show it as baresip calls it
+        }
+        int best = -1;
+        if (codec.isEmpty()) {
+            QString found;
+            for (const QString &k : known) {
+                const int i = out.indexOf(k, 0, Qt::CaseInsensitive);
+                if (i >= 0 && (best < 0 || i < best)) {
+                    best = i;
+                    found = k;
+                }
+            }
+            codec = found;
         }
         if (codec.isEmpty() && attempt < 5) {
             QTimer::singleShot(1000, this, [this, attempt] { queryCodec(attempt + 1); });
