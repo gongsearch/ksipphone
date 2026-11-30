@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.1.3 – 2026-11-30
 
 - The codec badge shows the codec actually in use (the one baresip encodes with); before it took the first codec name anywhere in the call statistics and could show a wrong one, e.g. "Opus" during an EVS call
 
