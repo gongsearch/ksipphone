@@ -41,7 +41,7 @@ It is written for KDE Plasma but has no hard Plasma or D-Bus dependency of its o
   list can be hidden; keyboard shortcuts in the window, global shortcuts on KDE (accept, hang up,
   mute, push to talk, show dialer, do not disturb, call the number in the clipboard).
 - **Keep-alive** for stateful firewalls / NAT (re-registers every 90 s), so incoming calls get through.
-- **HD indicator**: shows the negotiated codec (HD badge for G.722 / Opus) and a call timer.
+- **HD indicator**: shows the negotiated codec and a call timer; wideband codecs get a green badge with the name (HD G.722, HD Opus, HD AMR-WB, HD EVS).
 - **Audio**: choose microphone, speaker/headset and a separate ring device (PipeWire nodes);
   any sound file as ring tone, ringing once or continuously; optional WebRTC echo cancellation
   (leave it off if PipeWire already cancels echo).

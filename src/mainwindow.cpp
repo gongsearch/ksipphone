@@ -798,13 +798,15 @@ void MainWindow::setCodec(const QString &codec)
         m_codec->hide();
         return;
     }
-    const bool hd = u == QLatin1String("G722") || u == QLatin1String("OPUS") || u == QLatin1String("AMR-WB") || u == QLatin1String("L16");
+    // wideband or better: green badge "HD <codec>" (as in the Home Assistant call list)
+    const bool hd = u == QLatin1String("G722") || u == QLatin1String("OPUS") || u == QLatin1String("AMR-WB") || u == QLatin1String("EVS")
+        || u == QLatin1String("L16");
     const QString name = u == QLatin1String("PCMA") || u == QLatin1String("PCMU") ? QStringLiteral("G.711")
         : u == QLatin1String("G722")                                                ? QStringLiteral("G.722")
         : u == QLatin1String("OPUS")                                                ? QStringLiteral("Opus")
-                                                                                    : codec;
+                                                                                    : u;
     if (hd) {
-        m_codec->setText(QStringLiteral("HD"));
+        m_codec->setText(QStringLiteral("HD ") + name);
         m_codec->setStyleSheet(QStringLiteral("QLabel{background:#2e9d4c;color:white;border-radius:4px;padding:1px 5px;font-weight:bold}"));
     } else {
         m_codec->setText(name);
