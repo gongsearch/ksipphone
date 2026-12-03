@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.4 – 2026-12-03
+
+- Recovers by itself when the SIP connection cannot be set up, e.g. when KSipPhone starts at login before the network has all its addresses: it restarts the SIP engine (after 10 s, 30 s, 1 and 2 minutes, then every 5 minutes) instead of staying unregistered until the next restart; the status line shows the error and when the next attempt follows
+
 ## 1.1.3 – 2026-11-30
 
 - The codec badge shows the codec actually in use (the one baresip encodes with); before it took the first codec name anywhere in the call statistics and could show a wrong one, e.g. "Opus" during an EVS call

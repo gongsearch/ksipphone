@@ -80,6 +80,13 @@
     <control>keyboard</control>
   </supports>
   <releases>
+    <release version="1.1.4" date="2026-12-03">
+      <description>
+        <ul>
+          <li>Recovers by itself when the SIP connection cannot be set up (e.g. at login before the network is fully up) instead of staying unregistered</li>
+        </ul>
+      </description>
+    </release>
     <release version="1.1.3" date="2026-11-30">
       <description>
         <ul>
