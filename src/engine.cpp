@@ -34,6 +34,16 @@ Q_LOGGING_CATEGORY(ENGINE, "ksipphone.engine")
 
 namespace
 {
+// baresip reports OS errors as "<text> [<errno>]" (e.g. "Protocol not supported [93]", "Invalid argument [22]"):
+// then no usable transport exists. Not for a timeout [110] (server unreachable: baresip retries, a restart
+// would not help) and not for SIP answers like "401 Unauthorized".
+bool isTransportError(const QString &text)
+{
+    static const QRegularExpression errnoRe(QStringLiteral("\\[(\\d+)\\]\\s*$"));
+    const auto m = errnoRe.match(text.trimmed());
+    return m.hasMatch() && m.captured(1) != QLatin1String("110");
+}
+
 // baresip's audio driver per platform
 #if defined(Q_OS_WIN)
 const char *const kAudioModule = "wasapi";
@@ -86,6 +96,12 @@ Engine::Engine(QObject *parent)
     m_presenceTimer->setInterval(3000);
     connect(m_presenceTimer, &QTimer::timeout, this, &Engine::pollPresence);
     m_presenceTimer->start();
+    m_recoveryTimer = new QTimer(this);
+    m_recoveryTimer->setSingleShot(true);
+    connect(m_recoveryTimer, &QTimer::timeout, this, [this] {
+        qCInfo(ENGINE) << "recovery: restarting the SIP engine, attempt" << m_recoveryAttempt;
+        restartWhenIdle(); // during a call: right after it
+    });
 #ifdef Q_OS_LINUX
     // never leave an orphaned baresip behind if KSipPhone dies. SIGKILL, not SIGTERM: on SIGTERM
     // baresip shuts down gracefully (unregisters first) and that hangs for good when no transport
@@ -454,6 +470,8 @@ void Engine::setAccount(const Account &account)
     send(QStringLiteral("uanew ") + line, [this](bool ok, const QString &data) {
         if (!ok) {
             setRegState(RegState::Failed, data.trimmed());
+            if (isTransportError(data))
+                scheduleRecovery(data.trimmed());
             return;
         }
     });
@@ -648,6 +666,18 @@ void Engine::restartWhenIdle()
     QTimer::singleShot(500, this, &Engine::start);
 }
 
+void Engine::scheduleRecovery(const QString &reason)
+{
+    if (m_recoveryTimer->isActive())
+        return; // one restart at a time; netroam reports its failure every minute
+    static const int delays[] = {10, 30, 60, 120, 300};
+    const int seconds = delays[qMin(m_recoveryAttempt, int(std::size(delays)) - 1)];
+    ++m_recoveryAttempt;
+    qCWarning(ENGINE) << "SIP transport unusable:" << reason << "- restarting the SIP engine in" << seconds << "s";
+    setRegState(RegState::Failed, QStringLiteral("%1 - new attempt in %2 s").arg(reason.trimmed()).arg(seconds));
+    m_recoveryTimer->start(seconds * 1000);
+}
+
 void Engine::pollPresence()
 {
     if (!m_connected || m_watch.isEmpty() || m_regState != RegState::Registered)
@@ -774,9 +804,21 @@ void Engine::onEvent(const QJsonObject &ev)
         if (m_regState != RegState::Registered)
             setRegState(RegState::Registering);
     } else if (t == QLatin1String("REGISTER_OK")) {
+        if (m_recoveryAttempt)
+            qCInfo(ENGINE) << "recovery: registered again after" << m_recoveryAttempt << "engine restart(s)";
+        m_recoveryAttempt = 0;
+        m_recoveryTimer->stop();
         setRegState(RegState::Registered, text);
     } else if (t == QLatin1String("REGISTER_FAIL")) {
         setRegState(RegState::Failed, text);
+        // an OS error ("Protocol not supported [93]") means no usable transport; a SIP answer (401, 403,
+        // timeout) is retried by baresip itself and a restart would not help
+        if (isTransportError(text))
+            scheduleRecovery(text);
+    } else if (t == QLatin1String("MODULE") && text.startsWith(QLatin1String("netroam"))
+               && text.contains(QLatin1String("could not reset transport"))) {
+        // netroam retries every minute but never recovers (seen 2026-12-03: 224 failures in 2 h)
+        scheduleRecovery(text);
     } else if (t == QLatin1String("UNREGISTERING")) {
         setRegState(RegState::Offline);
     }

@@ -115,6 +115,9 @@ private:
     void queryCodec(int attempt = 0);
     QString targetUri(const QString &target) const;
     void restartWhenIdle();
+    // the SIP transport is unusable (e.g. baresip started before the network had addresses and netroam cannot
+    // reset it): restart baresip when no call is active, with a growing delay; reset by a successful registration
+    void scheduleRecovery(const QString &reason);
     void pollPresence();
     void setConsultState(CallState s);
 
@@ -150,4 +153,7 @@ private:
     bool m_restartPending = false;
     QHash<QString, Presence> m_presence;
     QTimer *m_presenceTimer = nullptr;
+    // recovery from transport failures
+    QTimer *m_recoveryTimer = nullptr;
+    int m_recoveryAttempt = 0;
 };
