@@ -80,6 +80,17 @@
     <control>keyboard</control>
   </supports>
   <releases>
+    <release version="1.1.5" date="2026-12-15">
+      <description>
+        <ul>
+          <li>Right-click menu in the extension list: connect a call right away (blind transfer), transfer, call, and take over the call of a busy extension</li>
+          <li>Take over calls from configured extensions (the server must offer it, e.g. Asterisk with Bridge())</li>
+          <li>Picking a search result only fills in its number; calling needs a click on Call</li>
+          <li>The phonebook error disappears once the directory is reachable again (e.g. after starting without network)</li>
+          <li>Ringback, busy and error tones are no longer deleted at startup for installations in the home directory</li>
+        </ul>
+      </description>
+    </release>
     <release version="1.1.4" date="2026-12-03">
       <description>
         <ul>

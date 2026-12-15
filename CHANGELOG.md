@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.1.5 – 2026-12-15
 
 - Right-click menu in the extension list: during a call "Connect call to … now" (blind transfer without the transfer dialog) and "Transfer to …"; when idle "Call …" and, for a busy extension, "Take over call from …"
 - Take over calls (Settings > Account > Take over calls): KSipPhone dials a server code followed by the extension (e.g. **8300) and the server connects that extension's call to you; offered for the configured extensions (several possible, empty: all) while they are busy. The server must offer it (Asterisk: a dialplan extension using Bridge())
