@@ -68,6 +68,8 @@ Settings Settings::load()
     s.watched = c.value(QStringLiteral("WatchedExtensions")).toStringList();
     s.watchAuto = c.value(QStringLiteral("ExtensionsFromPhonebook"), false).toBool();
     s.watchMaxDigits = qBound(2, c.value(QStringLiteral("ExtensionMaxDigits"), 5).toInt(), 8);
+    s.takeoverPrefix = str(c, QStringLiteral("TakeoverPrefix"));
+    s.takeoverExtensions = c.value(QStringLiteral("TakeoverExtensions")).toStringList();
     s.dtmfMode = str(c, QStringLiteral("DtmfMode"), QStringLiteral("rtpevent"));
     s.preferIpv6 = c.value(QStringLiteral("PreferIPv6"), false).toBool();
     s.keepAlive = c.value(QStringLiteral("KeepAlive"), true).toBool();
@@ -109,6 +111,8 @@ void Settings::save() const
     c.setValue(QStringLiteral("WatchedExtensions"), watched);
     c.setValue(QStringLiteral("ExtensionsFromPhonebook"), watchAuto);
     c.setValue(QStringLiteral("ExtensionMaxDigits"), watchMaxDigits);
+    c.setValue(QStringLiteral("TakeoverPrefix"), takeoverPrefix);
+    c.setValue(QStringLiteral("TakeoverExtensions"), takeoverExtensions);
     c.setValue(QStringLiteral("DtmfMode"), dtmfMode);
     c.setValue(QStringLiteral("PreferIPv6"), preferIpv6);
     c.setValue(QStringLiteral("KeepAlive"), keepAlive);
@@ -410,6 +414,24 @@ SettingsDialog::SettingsDialog(const Settings &s, const QString &password, QWidg
     connect(m_watchAuto, &QCheckBox::toggled, this, updateWatch);
     updateWatch();
     f->addRow(QString(), m_watched);
+    // take over a call from a busy extension (context menu of the extension list)
+    auto *toRow = new QWidget(acc);
+    auto *tr = new QHBoxLayout(toRow);
+    tr->setContentsMargins(0, 0, 0, 0);
+    m_takeoverPrefix = new QLineEdit(s.takeoverPrefix, toRow);
+    m_takeoverPrefix->setPlaceholderText(i18n("code, e.g. **"));
+    m_takeoverPrefix->setMaximumWidth(fontMetrics().horizontalAdvance(QStringLiteral("M")) * 8);
+    m_takeoverExt = new QLineEdit(s.takeoverExtensions.join(QStringLiteral(", ")), toRow);
+    m_takeoverExt->setPlaceholderText(i18n("for extensions, e.g. 8300 (empty: all)"));
+    const QString toTip = i18n("Right-click a busy extension in the list to take over its call: KSipPhone dials this code "
+                               "followed by the extension (e.g. **8300) and the server connects the call to you.\n"
+                               "The server must offer this (Asterisk: a dialplan extension that uses Bridge()). "
+                               "Leave the code empty to turn it off.");
+    m_takeoverPrefix->setToolTip(toTip);
+    m_takeoverExt->setToolTip(toTip);
+    tr->addWidget(m_takeoverPrefix);
+    tr->addWidget(m_takeoverExt, 1);
+    f->addRow(i18n("Take over calls:"), toRow);
     m_dtmf = new QComboBox(acc);
     m_dtmf->addItem(i18n("RFC 4733 / RTP events (recommended)"), QStringLiteral("rtpevent"));
     m_dtmf->addItem(i18n("SIP INFO"), QStringLiteral("info"));
@@ -633,6 +655,12 @@ Settings SettingsDialog::settings() const
     for (const QString &e : m_watched->text().split(QRegularExpression(QStringLiteral("[\\s,;]+")), Qt::SkipEmptyParts)) {
         if (!s.watched.contains(e))
             s.watched << e;
+    }
+    s.takeoverPrefix = m_takeoverPrefix->text().trimmed();
+    s.takeoverExtensions.clear();
+    for (const QString &e : m_takeoverExt->text().split(QRegularExpression(QStringLiteral("[\\s,;]+")), Qt::SkipEmptyParts)) {
+        if (!s.takeoverExtensions.contains(e))
+            s.takeoverExtensions << e;
     }
     s.dtmfMode = m_dtmf->currentData().toString();
     s.ldapUri = m_ldapUri->text().trimmed();

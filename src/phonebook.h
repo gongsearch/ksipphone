@@ -44,6 +44,8 @@ public:
     // all LDAP entries with internal numbers (minDigits..maxDigits digits): for the extension list
     void fetchInternal(int minDigits, int maxDigits);
     void lookupNumber(const QString &number, int requestId);
+    // smallest possible query: is the directory reachable again? (result via errorOccurred, empty = OK)
+    void probe();
 
     static QString normalize(const QString &number); // "0171.." -> "+49171..", "0049.." -> "+49.."
 

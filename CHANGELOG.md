@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased
+
+- Right-click menu in the extension list: during a call "Connect call to … now" (blind transfer without the transfer dialog) and "Transfer to …"; when idle "Call …" and, for a busy extension, "Take over call from …"
+- Take over calls (Settings > Account > Take over calls): KSipPhone dials a server code followed by the extension (e.g. **8300) and the server connects that extension's call to you; offered for the configured extensions (several possible, empty: all) while they are busy. The server must offer it (Asterisk: a dialplan extension using Bridge())
+- Picking a search result only fills in its number; calling needs a click on Call (or Enter). Since 1.0.1 a pick called right away, so a wrong pick in the drop-down called somebody
+- The phonebook error disappears once the directory is reachable again (e.g. after starting without network): retries after 10 s, 30 s, 1 and 2 minutes, then every 5 minutes, and right away when SIP registers; the extension list is filled then, too
+- Ringback, busy and error tones are no longer deleted at startup when KSipPhone is installed into the home directory (e.g. ~/.local), where its sound files and its baresip directory are the same
+
 ## 1.1.4 – 2026-12-03
 
 - Recovers by itself when the SIP connection cannot be set up, e.g. when KSipPhone starts at login before the network has all its addresses: it restarts the SIP engine (after 10 s, 30 s, 1 and 2 minutes, then every 5 minutes) instead of staying unregistered until the next restart; the status line shows the error and when the next attempt follows

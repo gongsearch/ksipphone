@@ -225,10 +225,9 @@ void Phonebook::fetchInternal(int minDigits, int maxDigits)
         w->deleteLater();
         if (!self)
             return;
-        if (!r.error.isEmpty()) {
-            Q_EMIT self->errorOccurred(r.error);
+        Q_EMIT self->errorOccurred(r.error); // empty: reachable (again) - clears an earlier error
+        if (!r.error.isEmpty())
             return; // keep the current list on errors
-        }
         const QRegularExpression internal(QStringLiteral("^\\d{%1,%2}$").arg(minDigits).arg(maxDigits));
         QList<PhonebookEntry> out;
         QSet<QString> seen;
@@ -243,6 +242,20 @@ void Phonebook::fetchInternal(int minDigits, int maxDigits)
         Q_EMIT self->internalFetched(out);
     });
     w->setFuture(QtConcurrent::run(&Phonebook::query, m_uri, m_base, filter, 2000, false));
+}
+
+void Phonebook::probe()
+{
+    if (!isConfigured())
+        return;
+    QPointer<Phonebook> self(this);
+    auto *w = new QFutureWatcher<PhonebookResult>(this);
+    connect(w, &QFutureWatcher<PhonebookResult>::finished, this, [self, w] {
+        if (self)
+            Q_EMIT self->errorOccurred(w->result().error);
+        w->deleteLater();
+    });
+    w->setFuture(QtConcurrent::run(&Phonebook::query, m_uri, m_base, QStringLiteral("(objectClass=inetOrgPerson)"), 1, false));
 }
 
 void Phonebook::lookupNumber(const QString &number, int requestId)

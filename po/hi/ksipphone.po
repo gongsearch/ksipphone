@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: ksipphone\n"
 "Report-Msgid-Bugs-To: https://github.com/gongsearch/ksipphone/issues\n"
-"POT-Creation-Date: 2026-11-26 19:23+0100\n"
+"POT-Creation-Date: 2026-12-15 17:14+0100\n"
 "PO-Revision-Date: 2026-11-26\n"
 "Last-Translator: KSipPhone contributors\n"
 "Language-Team: Hindi\n"
@@ -86,7 +86,7 @@ msgstr "पूरा कॉल इतिहास हटाएँ?"
 msgid "answered elsewhere"
 msgstr "कहीं और उठाया गया"
 
-#: src/calllogdialog.cpp:131 src/mainwindow.cpp:367 src/mainwindow.cpp:561
+#: src/calllogdialog.cpp:131 src/mainwindow.cpp:369 src/mainwindow.cpp:563
 #, kde-format
 msgid "Call"
 msgstr "कॉल करें"
@@ -101,72 +101,82 @@ msgstr "नंबर कॉपी करें"
 msgid "Delete entry"
 msgstr "प्रविष्टि हटाएँ"
 
-#: src/codecs.cpp:23
+#: src/codecs.cpp:24
+#, kde-format
+msgid "EVS (Full-HD)"
+msgstr ""
+
+#: src/codecs.cpp:24
+#, kde-format
+msgid "EVS – super-wideband/full-band voice of VoLTE networks"
+msgstr ""
+
+#: src/codecs.cpp:25
 #, kde-format
 msgid "G.722 (HD)"
 msgstr "G.722 (HD)"
 
-#: src/codecs.cpp:23
+#: src/codecs.cpp:25
 #, kde-format
 msgid "G.722 – HD voice (16 kHz)"
 msgstr "G.722 – HD आवाज़ (16 kHz)"
 
-#: src/codecs.cpp:24
+#: src/codecs.cpp:26
 #, kde-format
 msgid "Opus (HD)"
 msgstr "Opus (HD)"
 
-#: src/codecs.cpp:24
+#: src/codecs.cpp:26
 #, kde-format
 msgid "Opus – HD voice, low bandwidth"
 msgstr "Opus – HD आवाज़, कम बैंडविड्थ"
 
-#: src/codecs.cpp:25
+#: src/codecs.cpp:27
 #, kde-format
 msgid "AMR-WB (HD)"
 msgstr "AMR-WB (HD)"
 
-#: src/codecs.cpp:25
+#: src/codecs.cpp:27
 #, kde-format
 msgid "AMR-WB (G.722.2) – HD voice of mobile networks"
 msgstr "AMR-WB (G.722.2) – मोबाइल नेटवर्क की HD आवाज़"
 
-#: src/codecs.cpp:26
+#: src/codecs.cpp:28
 #, kde-format
 msgid "G.711 A-law (PCMA)"
 msgstr "G.711 A-law (PCMA)"
 
-#: src/codecs.cpp:26
+#: src/codecs.cpp:28
 #, kde-format
 msgid "G.711 A-law (PCMA) – standard in Europe"
 msgstr "G.711 A-law (PCMA) – यूरोप और भारत में मानक"
 
-#: src/codecs.cpp:27
+#: src/codecs.cpp:29
 #, kde-format
 msgid "G.711 µ-law (PCMU)"
 msgstr "G.711 µ-law (PCMU)"
 
-#: src/codecs.cpp:27
+#: src/codecs.cpp:29
 #, kde-format
 msgid "G.711 µ-law (PCMU) – standard in North America"
 msgstr "G.711 µ-law (PCMU) – उत्तरी अमेरिका में मानक"
 
-#: src/codecs.cpp:28
+#: src/codecs.cpp:30
 #, kde-format
 msgid "AMR"
 msgstr "AMR"
 
-#: src/codecs.cpp:28
+#: src/codecs.cpp:30
 #, kde-format
 msgid "AMR – narrowband codec of mobile networks"
 msgstr "AMR – मोबाइल नेटवर्क का नैरोबैंड कोडेक"
 
-#: src/codecs.cpp:29
+#: src/codecs.cpp:31
 #, kde-format
 msgid "L16 (LAN only)"
 msgstr "L16 (केवल LAN)"
 
-#: src/codecs.cpp:29
+#: src/codecs.cpp:31
 #, kde-format
 msgid "L16 – uncompressed 16 kHz, for the local network only"
 msgstr "L16 – बिना संपीड़न 16 kHz, केवल स्थानीय नेटवर्क के लिए"
@@ -181,8 +191,8 @@ msgstr "डायलर दिखाएँ या छिपाएँ"
 msgid "Accept call"
 msgstr "कॉल उठाएँ"
 
-#: src/globalshortcuts.cpp:25 src/mainwindow.cpp:368 src/mainwindow.cpp:563
-#: src/mainwindow.cpp:748 src/mainwindow.cpp:756 src/phoneapp.cpp:86
+#: src/globalshortcuts.cpp:25 src/mainwindow.cpp:370 src/mainwindow.cpp:565
+#: src/mainwindow.cpp:785 src/mainwindow.cpp:793 src/phoneapp.cpp:86
 #, kde-format
 msgid "Hang up"
 msgstr "कॉल काटें"
@@ -237,8 +247,8 @@ msgstr "सेटिंग्स संवाद खोलें"
 msgid "tel: or sip: URI to call"
 msgstr "कॉल करने के लिए tel: या sip: URI"
 
-#: src/main.cpp:97 src/main.cpp:111 src/mainwindow.cpp:96 src/phoneapp.cpp:291
-#: src/phoneapp.cpp:440 src/phoneapp.cpp:773
+#: src/main.cpp:97 src/main.cpp:111 src/mainwindow.cpp:96 src/phoneapp.cpp:295
+#: src/phoneapp.cpp:444 src/phoneapp.cpp:778
 #, kde-format
 msgid "KSipPhone"
 msgstr "KSipPhone"
@@ -248,12 +258,12 @@ msgstr "KSipPhone"
 msgid "A small SIP phone for KDE Plasma"
 msgstr "KDE Plasma के लिए एक छोटा SIP फ़ोन"
 
-#: src/mainwindow.cpp:107 src/settingsdialog.cpp:287
+#: src/mainwindow.cpp:107 src/settingsdialog.cpp:291
 #, kde-format
 msgid "Settings"
 msgstr "सेटिंग्स"
 
-#: src/mainwindow.cpp:114 src/mainwindow.cpp:788 src/phoneapp.cpp:84
+#: src/mainwindow.cpp:114 src/mainwindow.cpp:825 src/phoneapp.cpp:84
 #, kde-format
 msgid "Call voicemail"
 msgstr "वॉइसमेल पर कॉल करें"
@@ -263,7 +273,7 @@ msgstr "वॉइसमेल पर कॉल करें"
 msgid "Show or hide the extension list"
 msgstr "एक्सटेंशन सूची दिखाएँ या छिपाएँ"
 
-#: src/mainwindow.cpp:224 src/mainwindow.cpp:561 src/phoneapp.cpp:674
+#: src/mainwindow.cpp:224 src/mainwindow.cpp:563 src/phoneapp.cpp:679
 #, kde-format
 msgid "Accept"
 msgstr "उठाएँ"
@@ -273,8 +283,8 @@ msgstr "उठाएँ"
 msgid "Put the current call on hold and accept"
 msgstr "मौजूदा कॉल होल्ड करें और उठाएँ"
 
-#: src/mainwindow.cpp:226 src/mainwindow.cpp:563 src/phoneapp.cpp:627
-#: src/phoneapp.cpp:675
+#: src/mainwindow.cpp:226 src/mainwindow.cpp:565 src/phoneapp.cpp:632
+#: src/phoneapp.cpp:680
 #, kde-format
 msgid "Decline"
 msgstr "अस्वीकार करें"
@@ -326,174 +336,194 @@ msgstr "केवल खाली एक्सटेंशन"
 
 #: src/mainwindow.cpp:319
 #, kde-format
-msgid "Click to call; during a call click to transfer"
-msgstr "कॉल करने के लिए क्लिक करें; कॉल के दौरान ट्रांसफ़र करने के लिए क्लिक करें"
+msgid "Click to call; during a call click to transfer; right-click for more"
+msgstr "कॉल करने के लिए क्लिक करें; कॉल के दौरान ट्रांसफ़र करने के लिए क्लिक करें; और विकल्पों के लिए राइट-क्लिक करें"
 
-#: src/mainwindow.cpp:340
+#: src/mainwindow.cpp:342
 #, kde-format
 msgid "Mute"
 msgstr "म्यूट"
 
-#: src/mainwindow.cpp:344
+#: src/mainwindow.cpp:346
 #, kde-format
 msgid "Mute microphone"
 msgstr "माइक्रोफ़ोन म्यूट करें"
 
-#: src/mainwindow.cpp:348 src/mainwindow.cpp:352
+#: src/mainwindow.cpp:350 src/mainwindow.cpp:354
 #, kde-format
 msgid "Hold"
 msgstr "होल्ड"
 
-#: src/mainwindow.cpp:356 src/mainwindow.cpp:753
+#: src/mainwindow.cpp:358 src/mainwindow.cpp:790
 #, kde-format
 msgid "Transfer"
 msgstr "ट्रांसफ़र"
 
-#: src/mainwindow.cpp:360 src/mainwindow.cpp:754
+#: src/mainwindow.cpp:362 src/mainwindow.cpp:791
 #, kde-format
 msgid "Transfer the call"
 msgstr "कॉल ट्रांसफ़र करें"
 
-#: src/mainwindow.cpp:389 src/mainwindow.cpp:432 src/phoneapp.cpp:285
-#: src/phoneapp.cpp:766
+#: src/mainwindow.cpp:391 src/mainwindow.cpp:434 src/phoneapp.cpp:289
+#: src/phoneapp.cpp:771
 #, kde-format
 msgid "Not registered"
 msgstr "पंजीकृत नहीं"
 
-#: src/mainwindow.cpp:532 src/mediacontrol.cpp:75 src/mediacontrol.cpp:184
-#: src/phoneapp.cpp:670
+#: src/mainwindow.cpp:534 src/mediacontrol.cpp:75 src/mediacontrol.cpp:184
+#: src/phoneapp.cpp:675
 #, kde-format
 msgid "Incoming call"
 msgstr "आने वाली कॉल"
 
-#: src/mainwindow.cpp:533
+#: src/mainwindow.cpp:535
 #, kde-format
 msgid "Calling …"
 msgstr "कॉल की जा रही है …"
 
-#: src/mainwindow.cpp:534
+#: src/mainwindow.cpp:536
 #, kde-format
 msgid "Ringing …"
 msgstr "घंटी बज रही है …"
 
-#: src/mainwindow.cpp:535 src/mainwindow.cpp:722
+#: src/mainwindow.cpp:537 src/mainwindow.cpp:759
 #, kde-format
 msgid "Connected"
 msgstr "जुड़ा हुआ"
 
-#: src/mainwindow.cpp:673
+#: src/mainwindow.cpp:675
 #, kde-format
 msgid "free"
 msgstr "खाली"
 
-#: src/mainwindow.cpp:677
+#: src/mainwindow.cpp:679
 #, kde-format
 msgid "busy or ringing"
 msgstr "व्यस्त या घंटी बज रही"
 
-#: src/mainwindow.cpp:681
+#: src/mainwindow.cpp:683
 #, kde-format
 msgid "offline"
 msgstr "ऑफ़लाइन"
 
-#: src/mainwindow.cpp:685
+#: src/mainwindow.cpp:687
 #, kde-format
 msgid "status unknown"
 msgstr "स्थिति अज्ञात"
 
-#: src/mainwindow.cpp:696
+#: src/mainwindow.cpp:712
+#, kde-format
+msgid "Take over call from %1"
+msgstr "%1 की कॉल अपने पास लें"
+
+#: src/mainwindow.cpp:715
+#, kde-format
+msgid "Call %1"
+msgstr "%1 को कॉल करें"
+
+#: src/mainwindow.cpp:718
+#, kde-format
+msgid "Connect call to %1 now"
+msgstr "कॉल अभी %1 से जोड़ें"
+
+#: src/mainwindow.cpp:721
+#, kde-format
+msgid "Transfer to %1…"
+msgstr "%1 को ट्रांसफ़र करें…"
+
+#: src/mainwindow.cpp:733
 #, kde-format
 msgid "Do not disturb is on – click to turn it off"
 msgstr "परेशान न करें चालू है – बंद करने के लिए क्लिक करें"
 
-#: src/mainwindow.cpp:697
+#: src/mainwindow.cpp:734
 #, kde-format
 msgid "The desktop's do not disturb is on – calls are not rung"
 msgstr "डेस्कटॉप का परेशान न करें चालू है – कॉल की घंटी नहीं बजती"
 
-#: src/mainwindow.cpp:698 src/phoneapp.cpp:88
+#: src/mainwindow.cpp:735 src/phoneapp.cpp:88
 #, kde-format
 msgid "Do not disturb"
 msgstr "परेशान न करें"
 
-#: src/mainwindow.cpp:704
+#: src/mainwindow.cpp:741
 #, kde-format
 msgid "<b>Call waiting:</b> %1"
 msgstr "<b>प्रतीक्षारत कॉल:</b> %1"
 
-#: src/mainwindow.cpp:714
+#: src/mainwindow.cpp:751
 #, kde-format
 msgid "Talking to %1 – the other call is on hold"
 msgstr "%1 से बात हो रही है – दूसरी कॉल होल्ड पर है"
 
-#: src/mainwindow.cpp:715
+#: src/mainwindow.cpp:752
 #, kde-format
 msgid "Accepting %1 …"
 msgstr "%1 की कॉल उठाई जा रही है …"
 
-#: src/mainwindow.cpp:726
+#: src/mainwindow.cpp:763
 #, kde-format
 msgid "On hold – calling %1 …"
 msgstr "होल्ड पर – %1 को कॉल हो रही है …"
 
-#: src/mainwindow.cpp:729
+#: src/mainwindow.cpp:766
 #, kde-format
 msgid "On hold – %1 is ringing"
 msgstr "होल्ड पर – %1 की घंटी बज रही है"
 
-#: src/mainwindow.cpp:732
+#: src/mainwindow.cpp:769
 #, kde-format
 msgid "On hold – talking to %1"
 msgstr "होल्ड पर – %1 से बात हो रही है"
 
-#: src/mainwindow.cpp:746
+#: src/mainwindow.cpp:783
 #, kde-format
 msgid "Swap"
 msgstr "बदलें"
 
-#: src/mainwindow.cpp:747
+#: src/mainwindow.cpp:784
 #, kde-format
 msgid "Switch to the call on hold"
 msgstr "होल्ड वाली कॉल पर जाएँ"
 
-#: src/mainwindow.cpp:749
+#: src/mainwindow.cpp:786
 #, kde-format
 msgid "End this call and return to the one on hold"
 msgstr "यह कॉल समाप्त करें और होल्ड वाली कॉल पर लौटें"
 
-#: src/mainwindow.cpp:753
+#: src/mainwindow.cpp:790
 #, kde-format
 msgid "Connect"
 msgstr "जोड़ें"
 
-#: src/mainwindow.cpp:754
+#: src/mainwindow.cpp:791
 #, kde-format
 msgid "Connect the waiting caller with the consulted party"
 msgstr "प्रतीक्षारत कॉलर को परामर्श किए गए व्यक्ति से जोड़ें"
 
-#: src/mainwindow.cpp:756
+#: src/mainwindow.cpp:793
 #, kde-format
 msgid "Back"
 msgstr "वापस"
 
-#: src/mainwindow.cpp:757
+#: src/mainwindow.cpp:794
 #, kde-format
 msgid "End the consultation and return to the waiting caller"
 msgstr "परामर्श समाप्त करें और प्रतीक्षारत कॉलर पर लौटें"
 
-#: src/mainwindow.cpp:762
+#: src/mainwindow.cpp:799
 #, kde-format
 msgid "Phonebook: %1"
 msgstr "फ़ोनबुक: %1"
 
-#: src/mainwindow.cpp:787
+#: src/mainwindow.cpp:824
 #, kde-format
 msgid "1 new voice message - click to listen"
 msgid_plural "%1 new voice messages - click to listen"
 msgstr[0] "%1 नया वॉइस संदेश - सुनने के लिए क्लिक करें"
 msgstr[1] "%1 नए वॉइस संदेश - सुनने के लिए क्लिक करें"
 
-#: src/mainwindow.cpp:813
+#: src/mainwindow.cpp:852
 #, kde-format
 msgid "Codec: %1"
 msgstr "कोडेक: %1"
@@ -503,8 +533,8 @@ msgstr "कोडेक: %1"
 msgid "Phone call"
 msgstr "फ़ोन कॉल"
 
-#: src/phoneapp.cpp:79 src/phoneapp.cpp:634 src/phoneapp.cpp:682
-#: src/phoneapp.cpp:707
+#: src/phoneapp.cpp:79 src/phoneapp.cpp:639 src/phoneapp.cpp:687
+#: src/phoneapp.cpp:712
 #, kde-format
 msgid "Show dialer"
 msgstr "डायलर दिखाएँ"
@@ -519,171 +549,171 @@ msgstr "सेटिंग्स…"
 msgid "Quit"
 msgstr "बाहर निकलें"
 
-#: src/phoneapp.cpp:176
+#: src/phoneapp.cpp:180
 #, kde-format
 msgid "Transfer failed"
 msgstr "ट्रांसफ़र विफल"
 
-#: src/phoneapp.cpp:176
+#: src/phoneapp.cpp:180
 #, kde-format
 msgid "The call could not be transferred."
 msgstr "कॉल ट्रांसफ़र नहीं हो सकी।"
 
-#: src/phoneapp.cpp:259
+#: src/phoneapp.cpp:263
 #, kde-format
 msgid "New voice message"
 msgstr "नया वॉइस संदेश"
 
-#: src/phoneapp.cpp:260
+#: src/phoneapp.cpp:264
 #, kde-format
 msgid "You have 1 new voice message."
 msgid_plural "You have %1 new voice messages."
 msgstr[0] "आपके पास %1 नया वॉइस संदेश है।"
 msgstr[1] "आपके पास %1 नए वॉइस संदेश हैं।"
 
-#: src/phoneapp.cpp:263
+#: src/phoneapp.cpp:267
 #, kde-format
 msgid "Listen"
 msgstr "सुनें"
 
-#: src/phoneapp.cpp:282
+#: src/phoneapp.cpp:286
 #, kde-format
 msgid "Registered as %1"
 msgstr "%1 के रूप में पंजीकृत"
 
-#: src/phoneapp.cpp:283
+#: src/phoneapp.cpp:287
 #, kde-format
 msgid "Registering %1 …"
 msgstr "%1 पंजीकृत किया जा रहा है …"
 
-#: src/phoneapp.cpp:284
+#: src/phoneapp.cpp:288
 #, kde-format
 msgid "Registration failed: %1"
 msgstr "पंजीकरण विफल: %1"
 
-#: src/phoneapp.cpp:428
+#: src/phoneapp.cpp:432
 #, kde-format
 msgid "unknown"
 msgstr "अज्ञात"
 
-#: src/phoneapp.cpp:440
+#: src/phoneapp.cpp:444
 #, kde-format
 msgid "The password could not be stored: %1"
 msgstr "पासवर्ड सहेजा नहीं जा सका: %1"
 
-#: src/phoneapp.cpp:489
+#: src/phoneapp.cpp:494
 #, kde-format
 msgid "No SIP account configured"
 msgstr "कोई SIP खाता कॉन्फ़िगर नहीं है"
 
-#: src/phoneapp.cpp:623
+#: src/phoneapp.cpp:628
 #, kde-format
 msgid "Call waiting"
 msgstr "प्रतीक्षारत कॉल"
 
-#: src/phoneapp.cpp:626
+#: src/phoneapp.cpp:631
 #, kde-format
 msgid "Accept (hold current)"
 msgstr "उठाएँ (मौजूदा होल्ड करें)"
 
-#: src/phoneapp.cpp:697
+#: src/phoneapp.cpp:702
 #, kde-format
 msgid "Missed call"
 msgstr "छूटी हुई कॉल"
 
-#: src/phoneapp.cpp:698
+#: src/phoneapp.cpp:703
 #, kde-format
 msgid "%1 at %2"
 msgstr "%1 को %2 बजे"
 
-#: src/phoneapp.cpp:704
+#: src/phoneapp.cpp:709
 #, kde-format
 msgid "Call back"
 msgstr "वापस कॉल करें"
 
-#: src/phoneapp.cpp:763
+#: src/phoneapp.cpp:768
 #, kde-format
 msgid "Incoming call from %1"
 msgstr "%1 से आने वाली कॉल"
 
-#: src/phoneapp.cpp:765
+#: src/phoneapp.cpp:770
 #, kde-format
 msgid "In call with %1"
 msgstr "%1 के साथ कॉल पर"
 
-#: src/phoneapp.cpp:766
+#: src/phoneapp.cpp:771
 #, kde-format
 msgid "Registered"
 msgstr "पंजीकृत"
 
-#: src/phoneapp.cpp:768
+#: src/phoneapp.cpp:773
 #, kde-format
 msgid "1 new voice message"
 msgid_plural "%1 new voice messages"
 msgstr[0] "%1 नया वॉइस संदेश"
 msgstr[1] "%1 नए वॉइस संदेश"
 
-#: src/phoneapp.cpp:770
+#: src/phoneapp.cpp:775
 #, kde-format
 msgid "Do not disturb: calls are rejected"
 msgstr "परेशान न करें: कॉल अस्वीकार की जाती हैं"
 
-#: src/phoneapp.cpp:770
+#: src/phoneapp.cpp:775
 #, kde-format
 msgid "Do not disturb: calls are shown silently"
 msgstr "परेशान न करें: कॉल बिना घंटी के दिखाई जाती हैं"
 
-#: src/searchfield.cpp:53
+#: src/searchfield.cpp:55
 #, kde-format
 msgid "Number, SIP address or name"
 msgstr "नंबर, SIP पता या नाम"
 
-#: src/searchfield.cpp:155
+#: src/searchfield.cpp:173
 #, kde-format
 msgid "mobile"
 msgstr "मोबाइल"
 
-#: src/searchfield.cpp:156
+#: src/searchfield.cpp:174
 #, kde-format
 msgid "home"
 msgstr "घर"
 
-#: src/searchfield.cpp:157
+#: src/searchfield.cpp:175
 #, kde-format
 msgid "work"
 msgstr "कार्यालय"
 
-#: src/searchfield.cpp:170
+#: src/searchfield.cpp:188
 #, kde-format
 msgid "LDAP phonebook"
 msgstr "LDAP फ़ोनबुक"
 
-#: src/searchfield.cpp:170
+#: src/searchfield.cpp:188
 #, kde-format
 msgid "address book of this computer"
 msgstr "इस कंप्यूटर की पता पुस्तिका"
 
-#: src/settingsdialog.cpp:297
+#: src/settingsdialog.cpp:301
 #, kde-format
 msgid "host or host:port"
 msgstr "होस्ट या होस्ट:पोर्ट"
 
-#: src/settingsdialog.cpp:301
+#: src/settingsdialog.cpp:305
 #, kde-format
 msgid "Prefer IPv6 if the server has an IPv6 address"
 msgstr "सर्वर के पास IPv6 पता हो तो IPv6 को प्राथमिकता दें"
 
-#: src/settingsdialog.cpp:306
+#: src/settingsdialog.cpp:310
 #, kde-format
 msgid "not set"
 msgstr "सेट नहीं"
 
-#: src/settingsdialog.cpp:306
+#: src/settingsdialog.cpp:310
 #, kde-format
 msgid "stored in KWallet - type to change"
 msgstr "KWallet में सहेजा गया - बदलने के लिए लिखें"
 
-#: src/settingsdialog.cpp:314
+#: src/settingsdialog.cpp:318
 #, kde-format
 msgid ""
 "Tick the codecs to offer. The order is the preference: drag the entries or "
@@ -692,47 +722,47 @@ msgstr ""
 "पेश किए जाने वाले कोडेक चुनें। क्रम ही प्राथमिकता है: प्रविष्टियाँ खींचें या तीरों का उपयोग "
 "करें।"
 
-#: src/settingsdialog.cpp:326
+#: src/settingsdialog.cpp:330
 #, kde-format
 msgid "Not available in this baresip build"
 msgstr "इस baresip बिल्ड में उपलब्ध नहीं"
 
-#: src/settingsdialog.cpp:338
+#: src/settingsdialog.cpp:342
 #, kde-format
 msgid "%1 (not available)"
 msgstr "%1 (उपलब्ध नहीं)"
 
-#: src/settingsdialog.cpp:349
+#: src/settingsdialog.cpp:353
 #, kde-format
 msgid "Prefer"
 msgstr "प्राथमिकता बढ़ाएँ"
 
-#: src/settingsdialog.cpp:352
+#: src/settingsdialog.cpp:356
 #, kde-format
 msgid "Less preferred"
 msgstr "प्राथमिकता घटाएँ"
 
-#: src/settingsdialog.cpp:370
+#: src/settingsdialog.cpp:374
 #, kde-format
 msgid "User:"
 msgstr "उपयोगकर्ता:"
 
-#: src/settingsdialog.cpp:371
+#: src/settingsdialog.cpp:375
 #, kde-format
 msgid "Server:"
 msgstr "सर्वर:"
 
-#: src/settingsdialog.cpp:372
+#: src/settingsdialog.cpp:376
 #, kde-format
 msgid "Transport:"
 msgstr "ट्रांसपोर्ट:"
 
-#: src/settingsdialog.cpp:374
+#: src/settingsdialog.cpp:378
 #, kde-format
 msgid "Keep the connection open for firewalls/NAT"
 msgstr "फ़ायरवॉल/NAT के लिए कनेक्शन खुला रखें"
 
-#: src/settingsdialog.cpp:376
+#: src/settingsdialog.cpp:380
 #, kde-format
 msgid ""
 "Renews the registration every 90 seconds. Firewalls and NAT routers forget "
@@ -742,37 +772,37 @@ msgstr ""
 "हर 90 सेकंड में पंजीकरण नवीनीकृत करता है। फ़ायरवॉल और NAT राउटर लगभग दो मिनट बाद "
 "निष्क्रिय UDP कनेक्शन भूल जाते हैं; इसके बिना आने वाली कॉल और स्थिति अपडेट छूट सकते हैं।"
 
-#: src/settingsdialog.cpp:380
+#: src/settingsdialog.cpp:384
 #, kde-format
 msgid "Display name:"
 msgstr "प्रदर्शित नाम:"
 
-#: src/settingsdialog.cpp:381
+#: src/settingsdialog.cpp:385
 #, kde-format
 msgid "Password:"
 msgstr "पासवर्ड:"
 
-#: src/settingsdialog.cpp:382
+#: src/settingsdialog.cpp:386
 #, kde-format
 msgid "Codecs:"
 msgstr "कोडेक:"
 
-#: src/settingsdialog.cpp:384
+#: src/settingsdialog.cpp:388
 #, kde-format
 msgid "number of the mailbox, e.g. 9000"
 msgstr "मेलबॉक्स का नंबर, जैसे 9000"
 
-#: src/settingsdialog.cpp:385
+#: src/settingsdialog.cpp:389
 #, kde-format
 msgid "Voicemail:"
 msgstr "वॉइसमेल:"
 
-#: src/settingsdialog.cpp:390
+#: src/settingsdialog.cpp:394
 #, kde-format
 msgid "From the phonebook, numbers with up to"
 msgstr "फ़ोनबुक से, अधिकतम इतने अंकों वाले नंबर"
 
-#: src/settingsdialog.cpp:392
+#: src/settingsdialog.cpp:396
 #, kde-format
 msgid ""
 "All LDAP phonebook entries with internal numbers (2 digits or more). Numbers "
@@ -782,17 +812,17 @@ msgstr ""
 "आंतरिक नंबर (2 या अधिक अंक) वाली सभी LDAP फ़ोनबुक प्रविष्टियाँ। जिन नंबरों की स्थिति "
 "सर्वर नहीं देता (जैसे आपातकालीन नंबर), वे अपने आप छोड़ दिए जाते हैं।"
 
-#: src/settingsdialog.cpp:399
+#: src/settingsdialog.cpp:403
 #, kde-format
 msgid "digits"
 msgstr "अंक"
 
-#: src/settingsdialog.cpp:401
+#: src/settingsdialog.cpp:405
 #, kde-format
 msgid "Extensions:"
 msgstr "एक्सटेंशन:"
 
-#: src/settingsdialog.cpp:403
+#: src/settingsdialog.cpp:407
 #, kde-format
 msgid ""
 "Internal extensions shown in a list with their status (free, busy, "
@@ -802,32 +832,59 @@ msgstr ""
 "आंतरिक एक्सटेंशन उनकी स्थिति (खाली, व्यस्त, ऑफ़लाइन) के साथ एक सूची में दिखाए जाते हैं।\n"
 "सर्वर को उनके लिए प्रेज़ेंस देना चाहिए (Asterisk: हर एक्सटेंशन के लिए एक hint)।"
 
-#: src/settingsdialog.cpp:407
+#: src/settingsdialog.cpp:411
 #, kde-format
 msgid "additional extensions not in the phonebook, e.g. 10, 20"
 msgstr "फ़ोनबुक में न होने वाले अतिरिक्त एक्सटेंशन, जैसे 10, 20"
 
-#: src/settingsdialog.cpp:408
+#: src/settingsdialog.cpp:412
 #, kde-format
 msgid "e.g. 100, 1000, 2000"
 msgstr "जैसे 100, 1000, 2000"
 
-#: src/settingsdialog.cpp:414
+#: src/settingsdialog.cpp:422
+#, kde-format
+msgid "code, e.g. **"
+msgstr "कोड, जैसे **"
+
+#: src/settingsdialog.cpp:425
+#, kde-format
+msgid "for extensions, e.g. 8300 (empty: all)"
+msgstr "एक्सटेंशन के लिए, जैसे 8300 (खाली: सभी)"
+
+#: src/settingsdialog.cpp:426
+#, kde-format
+msgid ""
+"Right-click a busy extension in the list to take over its call: KSipPhone "
+"dials this code followed by the extension (e.g. **8300) and the server "
+"connects the call to you.\n"
+"The server must offer this (Asterisk: a dialplan extension that uses "
+"Bridge()). Leave the code empty to turn it off."
+msgstr ""
+"सूची में किसी व्यस्त एक्सटेंशन पर राइट-क्लिक करके उसकी कॉल अपने पास लें: KSipPhone यह कोड और उसके बाद एक्सटेंशन डायल करता है (जैसे **8300) और सर्वर कॉल आपसे जोड़ देता है।\n"
+"सर्वर को यह सुविधा देनी होगी (Asterisk: Bridge() वाला डायलप्लान एक्सटेंशन)। बंद करने के लिए कोड खाली छोड़ें।"
+
+#: src/settingsdialog.cpp:434
+#, kde-format
+msgid "Take over calls:"
+msgstr "कॉल अपने पास लें:"
+
+#: src/settingsdialog.cpp:436
 #, kde-format
 msgid "RFC 4733 / RTP events (recommended)"
 msgstr "RFC 4733 / RTP इवेंट (अनुशंसित)"
 
-#: src/settingsdialog.cpp:415
+#: src/settingsdialog.cpp:437
 #, kde-format
 msgid "SIP INFO"
 msgstr "SIP INFO"
 
-#: src/settingsdialog.cpp:416
+#: src/settingsdialog.cpp:438
 #, kde-format
 msgid "Automatic"
 msgstr "स्वचालित"
 
-#: src/settingsdialog.cpp:418
+#: src/settingsdialog.cpp:440
 #, kde-format
 msgid ""
 "Must match the server: e.g. Asterisk dtmf_mode=rfc4733 needs RFC 4733, "
@@ -836,73 +893,73 @@ msgstr ""
 "सर्वर से मेल खाना चाहिए: जैसे Asterisk dtmf_mode=rfc4733 के लिए RFC 4733, "
 "dtmf_mode=info के लिए SIP INFO चाहिए।"
 
-#: src/settingsdialog.cpp:419
+#: src/settingsdialog.cpp:441
 #, kde-format
 msgid "DTMF:"
 msgstr "DTMF:"
 
-#: src/settingsdialog.cpp:420
+#: src/settingsdialog.cpp:442
 #, kde-format
 msgid "Account"
 msgstr "खाता"
 
-#: src/settingsdialog.cpp:425
+#: src/settingsdialog.cpp:447
 #, kde-format
 msgid "System default"
 msgstr "सिस्टम डिफ़ॉल्ट"
 
-#: src/settingsdialog.cpp:430
+#: src/settingsdialog.cpp:452
 #, kde-format
 msgid "%1 (not connected)"
 msgstr "%1 (कनेक्ट नहीं)"
 
-#: src/settingsdialog.cpp:445
+#: src/settingsdialog.cpp:467
 #, kde-format
 msgid "Choose ring tone"
 msgstr "रिंगटोन चुनें"
 
-#: src/settingsdialog.cpp:448
+#: src/settingsdialog.cpp:470
 #, kde-format
 msgid "Ring tone"
 msgstr "रिंगटोन"
 
-#: src/settingsdialog.cpp:448
+#: src/settingsdialog.cpp:470
 #, kde-format
 msgid "Sounds (*.wav *.ogg *.oga *.mp3 *.flac *.opus)"
 msgstr "ध्वनियाँ (*.wav *.ogg *.oga *.mp3 *.flac *.opus)"
 
-#: src/settingsdialog.cpp:453
+#: src/settingsdialog.cpp:475
 #, kde-format
 msgid "Test"
 msgstr "जाँचें"
 
-#: src/settingsdialog.cpp:462
+#: src/settingsdialog.cpp:484
 #, kde-format
 msgid "Once"
 msgstr "एक बार"
 
-#: src/settingsdialog.cpp:463
+#: src/settingsdialog.cpp:485
 #, kde-format
 msgid "Continuously until answered"
 msgstr "उठाए जाने तक लगातार"
 
-#: src/settingsdialog.cpp:465 src/settingsdialog.cpp:556
-#: src/settingsdialog.cpp:563
+#: src/settingsdialog.cpp:487 src/settingsdialog.cpp:578
+#: src/settingsdialog.cpp:585
 #, kde-format
 msgid "Microphone:"
 msgstr "माइक्रोफ़ोन:"
 
-#: src/settingsdialog.cpp:466
+#: src/settingsdialog.cpp:488
 #, kde-format
 msgid "Speaker / headset:"
 msgstr "स्पीकर / हेडसेट:"
 
-#: src/settingsdialog.cpp:467
+#: src/settingsdialog.cpp:489
 #, kde-format
 msgid "Echo cancellation in KSipPhone (WebRTC)"
 msgstr "KSipPhone में इको रद्दीकरण (WebRTC)"
 
-#: src/settingsdialog.cpp:469
+#: src/settingsdialog.cpp:491
 #, kde-format
 msgid ""
 "Leave off if the microphone already comes through PipeWire's echo "
@@ -912,85 +969,85 @@ msgstr ""
 "अगर माइक्रोफ़ोन पहले से PipeWire के इको रद्दीकरण (module-echo-cancel / एक \"Echo "
 "Cancellation Source\") से होकर आता है तो बंद रखें, वरना इको दो बार हटाया जाएगा।"
 
-#: src/settingsdialog.cpp:472
+#: src/settingsdialog.cpp:494
 #, kde-format
 msgid "Ring on:"
 msgstr "घंटी यहाँ बजे:"
 
-#: src/settingsdialog.cpp:473
+#: src/settingsdialog.cpp:495
 #, kde-format
 msgid "Ring tone:"
 msgstr "रिंगटोन:"
 
-#: src/settingsdialog.cpp:474
+#: src/settingsdialog.cpp:496
 #, kde-format
 msgid "Ring:"
 msgstr "घंटी:"
 
-#: src/settingsdialog.cpp:476
+#: src/settingsdialog.cpp:498
 #, kde-format
 msgid "Show calls silently"
 msgstr "कॉल बिना घंटी के दिखाएँ"
 
-#: src/settingsdialog.cpp:477
+#: src/settingsdialog.cpp:499
 #, kde-format
 msgid "Reject calls (busy)"
 msgstr "कॉल अस्वीकार करें (व्यस्त)"
 
-#: src/settingsdialog.cpp:479
+#: src/settingsdialog.cpp:501
 #, kde-format
 msgid ""
 "What happens with incoming calls while \"Do not disturb\" is on (tray menu "
 "or window)"
 msgstr "\"परेशान न करें\" चालू होने पर आने वाली कॉल का क्या होता है (ट्रे मेनू या विंडो)"
 
-#: src/settingsdialog.cpp:480
+#: src/settingsdialog.cpp:502
 #, kde-format
 msgid "Do not disturb:"
 msgstr "परेशान न करें:"
 
-#: src/settingsdialog.cpp:482
+#: src/settingsdialog.cpp:504
 #, kde-format
 msgid "Also when the desktop's \"Do not disturb\" is on"
 msgstr "तब भी जब डेस्कटॉप का \"परेशान न करें\" चालू हो"
 
-#: src/settingsdialog.cpp:487
+#: src/settingsdialog.cpp:509
 #, kde-format
 msgid "Pause music and videos during calls"
 msgstr "कॉल के दौरान संगीत और वीडियो रोकें"
 
-#: src/settingsdialog.cpp:489
+#: src/settingsdialog.cpp:511
 #, kde-format
 msgid ""
 "Media players (MPRIS) are paused when a call starts and resumed afterwards"
 msgstr "कॉल शुरू होने पर मीडिया प्लेयर (MPRIS) रुक जाते हैं और बाद में फिर चलते हैं"
 
-#: src/settingsdialog.cpp:491
+#: src/settingsdialog.cpp:513
 #, kde-format
 msgid "Answer and hang up with media keys and headset buttons"
 msgstr "मीडिया कुंजियों और हेडसेट बटनों से कॉल उठाएँ और काटें"
 
-#: src/settingsdialog.cpp:493
+#: src/settingsdialog.cpp:515
 #, kde-format
 msgid "Play/pause answers a ringing call and ends a running one"
 msgstr "प्ले/पॉज़ बजती कॉल उठाता है और चल रही कॉल समाप्त करता है"
 
-#: src/settingsdialog.cpp:496
+#: src/settingsdialog.cpp:518
 #, kde-format
 msgid "Audio"
 msgstr "ऑडियो"
 
-#: src/settingsdialog.cpp:504
+#: src/settingsdialog.cpp:526
 #, kde-format
 msgid "URI:"
 msgstr "URI:"
 
-#: src/settingsdialog.cpp:505
+#: src/settingsdialog.cpp:527
 #, kde-format
 msgid "Base DN:"
 msgstr "बेस DN:"
 
-#: src/settingsdialog.cpp:506
+#: src/settingsdialog.cpp:528
 #, kde-format
 msgid ""
 "Optional: an LDAP directory (read anonymously) for searching contacts and "
@@ -999,12 +1056,12 @@ msgstr ""
 "वैकल्पिक: संपर्क खोजने और कॉलर के नाम व फ़ोटो दिखाने के लिए एक LDAP निर्देशिका (गुमनाम "
 "रूप से पढ़ी जाती है)।"
 
-#: src/settingsdialog.cpp:511
+#: src/settingsdialog.cpp:533
 #, kde-format
 msgid "Also use the address book of this computer"
 msgstr "इस कंप्यूटर की पता पुस्तिका भी उपयोग करें"
 
-#: src/settingsdialog.cpp:513
+#: src/settingsdialog.cpp:535
 #, kde-format
 msgid ""
 "Asked after LDAP: for names and photos of callers and for the search in the "
@@ -1014,47 +1071,47 @@ msgstr ""
 "LDAP के बाद पूछी जाती है: कॉलर के नाम और फ़ोटो के लिए और डायलर में खोज के लिए।\n"
 "स्रोत: %1"
 
-#: src/settingsdialog.cpp:518
+#: src/settingsdialog.cpp:540
 #, kde-format
 msgid "First name Last name"
 msgstr "पहला नाम उपनाम"
 
-#: src/settingsdialog.cpp:519
+#: src/settingsdialog.cpp:541
 #, kde-format
 msgid "Last name, First name"
 msgstr "उपनाम, पहला नाम"
 
-#: src/settingsdialog.cpp:521
+#: src/settingsdialog.cpp:543
 #, kde-format
 msgid "How names are shown and sorted in the search results"
 msgstr "खोज परिणामों में नाम कैसे दिखाए और क्रमबद्ध किए जाते हैं"
 
-#: src/settingsdialog.cpp:522
+#: src/settingsdialog.cpp:544
 #, kde-format
 msgid "Names:"
 msgstr "नाम:"
 
-#: src/settingsdialog.cpp:523
+#: src/settingsdialog.cpp:545
 #, kde-format
 msgid "Phonebook"
 msgstr "फ़ोनबुक"
 
-#: src/settingsdialog.cpp:539
+#: src/settingsdialog.cpp:561
 #, kde-format
 msgid "Keep above other windows"
 msgstr "अन्य विंडो के ऊपर रखें"
 
-#: src/settingsdialog.cpp:541
+#: src/settingsdialog.cpp:563
 #, kde-format
 msgid "Window:"
 msgstr "विंडो:"
 
-#: src/settingsdialog.cpp:554
+#: src/settingsdialog.cpp:576
 #, kde-format
 msgid "Follow the system microphone mute"
 msgstr "सिस्टम माइक्रोफ़ोन म्यूट का पालन करें"
 
-#: src/settingsdialog.cpp:557
+#: src/settingsdialog.cpp:579
 #, kde-format
 msgid ""
 "The mute button shows a microphone muted elsewhere (mic-mute key, desktop, "
@@ -1063,23 +1120,23 @@ msgstr ""
 "म्यूट बटन कहीं और (माइक म्यूट कुंजी, डेस्कटॉप, हेडसेट) म्यूट किए गए माइक्रोफ़ोन को दिखाता है "
 "और पूरे सिस्टम में म्यूट करता है। कॉल के बाद पुनर्स्थापित।"
 
-#: src/settingsdialog.cpp:561
+#: src/settingsdialog.cpp:583
 #, kde-format
 msgid "Push to talk"
 msgstr "पुश टू टॉक"
 
-#: src/settingsdialog.cpp:564
+#: src/settingsdialog.cpp:586
 #, kde-format
 msgid ""
 "During calls the microphone is only open while the push-to-talk key is held."
 msgstr "कॉल के दौरान माइक्रोफ़ोन केवल तभी खुला रहता है जब पुश-टू-टॉक कुंजी दबी हो।"
 
-#: src/settingsdialog.cpp:565
+#: src/settingsdialog.cpp:587
 #, kde-format
 msgid "Global:"
 msgstr "वैश्विक:"
 
-#: src/settingsdialog.cpp:565
+#: src/settingsdialog.cpp:587
 #, kde-format
 msgid ""
 "Keys for accept, hang up, mute, push to talk, show dialer, do not disturb "
@@ -1089,7 +1146,7 @@ msgstr ""
 "उठाने, काटने, म्यूट, पुश टू टॉक, डायलर दिखाने, परेशान न करें और क्लिपबोर्ड वाले नंबर पर "
 "कॉल करने की कुंजियाँ: सिस्टम सेटिंग्स > कीबोर्ड > शॉर्टकट > KSipPhone।"
 
-#: src/settingsdialog.cpp:568
+#: src/settingsdialog.cpp:590
 #, kde-format
 msgid ""
 "<table><tr><td>Ctrl+Enter</td><td>Call / accept</td></tr><tr><td>Esc</"
@@ -1115,12 +1172,12 @@ msgstr ""
 "</td><td>सेटिंग्स</td></tr><tr><td>Ctrl+W</td><td>विंडो छिपाएँ</td></"
 "tr><tr><td>Ctrl+Q</td><td>बाहर निकलें</td></tr></table>"
 
-#: src/settingsdialog.cpp:590
+#: src/settingsdialog.cpp:612
 #, kde-format
 msgid "In the window:"
 msgstr "विंडो में:"
 
-#: src/settingsdialog.cpp:592
+#: src/settingsdialog.cpp:614
 #, kde-format
 msgid "Controls"
 msgstr "नियंत्रण"
@@ -1153,3 +1210,7 @@ msgstr "पहले परामर्श"
 #, kde-format
 msgid "Connect now"
 msgstr "अभी जोड़ें"
+
+#, kde-format
+#~ msgid "Click to call; during a call click to transfer"
+#~ msgstr "कॉल करने के लिए क्लिक करें; कॉल के दौरान ट्रांसफ़र करने के लिए क्लिक करें"

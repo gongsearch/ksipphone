@@ -167,6 +167,10 @@ PhoneApp::PhoneApp(QObject *parent)
     connect(m_window, &MainWindow::settingsRequested, this, &PhoneApp::openSettings);
     connect(m_window, &MainWindow::voicemailRequested, this, &PhoneApp::callVoicemail);
     connect(m_window, &MainWindow::transferRequested, this, &PhoneApp::transferCall);
+    connect(m_window, &MainWindow::blindTransferRequested, this, [this](const QString &target) {
+        if (m_engine->callState() == Engine::CallState::Established)
+            m_engine->transfer(target);
+    });
     connect(m_window, &MainWindow::consultCompleteRequested, m_engine, &Engine::completeConsult);
     connect(m_window, &MainWindow::consultAbortRequested, m_engine, &Engine::abortConsult);
     connect(m_engine, &Engine::consultStateChanged, this, [this](Engine::CallState s, const QString &uri) {
@@ -246,6 +250,24 @@ PhoneApp::PhoneApp(QObject *parent)
         m_window->setPeerPhoto(m_peerPhoto);
     });
     connect(m_phonebook, &Phonebook::errorOccurred, m_window, &MainWindow::setPhonebookError);
+    m_pbRetry = new QTimer(this);
+    m_pbRetry->setSingleShot(true);
+    connect(m_pbRetry, &QTimer::timeout, this, &PhoneApp::retryPhonebook);
+    connect(m_phonebook, &Phonebook::errorOccurred, this, [this](const QString &message) {
+        if (message.isEmpty()) {
+            if (m_pbFailed)
+                qCInfo(lcPhoneApp) << "phonebook reachable again";
+            m_pbFailed = false;
+            m_pbRetryStep = 0;
+            m_pbRetry->stop();
+            return;
+        }
+        m_pbFailed = true;
+        if (!m_pbRetry->isActive()) {
+            static const int delays[] = {10, 30, 60, 120, 300}; // seconds
+            m_pbRetry->start(delays[qMin(m_pbRetryStep++, 4)] * 1000);
+        }
+    });
     connect(m_engine, &Engine::codecChanged, m_window, &MainWindow::setCodec);
     connect(m_engine, &Engine::voicemailChanged, this, [this](int nNew, int, bool) {
         const int before = m_voicemails;
@@ -279,7 +301,11 @@ PhoneApp::PhoneApp(QObject *parent)
             host = host.section(QLatin1Char(':'), 0, 0);
         const QString who = QStringLiteral("%1@%2").arg(st.user, host);
         switch (s) {
-        case Engine::RegState::Registered: m_window->setRegistration(i18n("Registered as %1", who), true); break;
+        case Engine::RegState::Registered:
+            m_window->setRegistration(i18n("Registered as %1", who), true);
+            if (m_pbFailed) // the network is (back) up: the directory most likely too
+                retryPhonebook();
+            break;
         case Engine::RegState::Registering: m_window->setRegistration(i18n("Registering %1 …", who), false); break;
         case Engine::RegState::Failed: m_window->setRegistration(i18n("Registration failed: %1", info), false); break;
         case Engine::RegState::Offline: m_window->setRegistration(info.isEmpty() ? i18n("Not registered") : info, false); break;
@@ -440,6 +466,16 @@ void PhoneApp::writePassword(const QString &key, const QString &password)
         Desktop::Notification::error(i18n("KSipPhone"), i18n("The password could not be stored: %1", err));
 }
 
+void PhoneApp::retryPhonebook()
+{
+    m_pbRetry->stop();
+    qCInfo(lcPhoneApp) << "phonebook was not reachable - trying again";
+    if (m_watchAuto)
+        m_phonebook->fetchInternal(2, m_watchDigits); // also fills the extension list that is missing after the error
+    else
+        m_phonebook->probe();
+}
+
 void PhoneApp::applySettings()
 {
     const Settings s = Settings::load();
@@ -472,6 +508,7 @@ void PhoneApp::applySettings()
         a.password = readPassword(QStringLiteral("sip:%1@%2").arg(s.user, s.server));
     m_engine->setAccount(a);
     m_window->setVoicemail(m_voicemails, !s.voicemail.isEmpty());
+    m_window->setTakeover(s.takeoverPrefix, s.takeoverExtensions);
     // extensions with presence: from the phonebook (+ additional ones) or a fixed list
     m_watchAuto = s.watchAuto;
     m_watchDigits = s.watchMaxDigits;

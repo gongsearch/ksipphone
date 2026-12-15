@@ -5,6 +5,7 @@
 #include <QCoreApplication>
 #include <QDir>
 #include <QFile>
+#include <QFileInfo>
 #include <QHostAddress>
 #include <QHostInfo>
 #include <QJsonDocument>
@@ -237,10 +238,14 @@ bool Engine::writeConfig(QString *dir)
     // Sounds: baresip's own tones, except the ring tone: ring.wav is silence, KSipPhone rings itself
     // (configurable file, device, once/continuous - see Ringer).
     const QString share = envOr("KSIPPHONE_BARESIP_SHARE", QStringLiteral(KSIPPHONE_BARESIP_SHARE_PATH));
-    for (const auto &f : {QStringLiteral("ringback.wav"), QStringLiteral("busy.wav"), QStringLiteral("error.wav"),
-                          QStringLiteral("notfound.wav"), QStringLiteral("callwaiting.wav")}) {
-        QFile::remove(base + QLatin1Char('/') + f);
-        QFile::copy(share + QLatin1Char('/') + f, base + QLatin1Char('/') + f);
+    // a build installed to ~/.local has its sounds in this very directory: removing them first would delete
+    // the source (no ringback, busy or error tones any more)
+    if (QFileInfo(share).canonicalFilePath() != QFileInfo(base).canonicalFilePath()) {
+        for (const auto &f : {QStringLiteral("ringback.wav"), QStringLiteral("busy.wav"), QStringLiteral("error.wav"),
+                              QStringLiteral("notfound.wav"), QStringLiteral("callwaiting.wav")}) {
+            QFile::remove(base + QLatin1Char('/') + f);
+            QFile::copy(share + QLatin1Char('/') + f, base + QLatin1Char('/') + f);
+        }
     }
     QFile::remove(base + QStringLiteral("/ring.wav"));
     {

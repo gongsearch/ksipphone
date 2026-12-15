@@ -65,7 +65,7 @@ SearchField::SearchField(Phonebook *phonebook, QWidget *parent)
     m_completer->popup()->installEventFilter(this);
     connect(this, &QLineEdit::returnPressed, this, [this] {
         if (std::exchange(m_completing, false))
-            return; // the completer dials the selected result (numberChosen)
+            return; // Enter picked a result: the completer puts its number into the field (numberChosen)
         const QString t = text().trimmed();
         clearResults(); // no drop-down popping up again after Enter
         if (!t.isEmpty())

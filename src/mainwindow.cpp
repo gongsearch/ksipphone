@@ -144,13 +144,8 @@ MainWindow::MainWindow(Phonebook *phonebook, QWidget *parent)
     lay->addLayout(top);
 
     m_number = new SearchField(phonebook, this);
-    // picking a search result calls right away (like a click in the extension list); during a call it transfers
-    connect(m_number, &SearchField::numberChosen, this, [this](const QString &n) {
-        if (m_state == Engine::CallState::Idle && m_registered)
-            Q_EMIT dialRequested(n);
-        else if (m_state == Engine::CallState::Established && m_consult == Engine::CallState::Idle)
-            Q_EMIT transferRequested(n);
-    });
+    // picking a search result only puts its number into the field (SearchField does that): calling needs a click on
+    // Call (or Enter) - a wrong pick in the drop-down must not call anybody
     QFont f = m_number->font();
     f.setPointSizeF(f.pointSizeF() * 1.15);
     m_number->setFont(f);
@@ -316,7 +311,9 @@ MainWindow::MainWindow(Phonebook *phonebook, QWidget *parent)
     m_ext->setSelectionMode(QAbstractItemView::NoSelection);
     m_ext->setMouseTracking(true);
     m_ext->setItemDelegate(new ExtDelegate(m_ext));
-    m_ext->setToolTip(i18n("Click to call; during a call click to transfer"));
+    m_ext->setToolTip(i18n("Click to call; during a call click to transfer; right-click for more"));
+    m_ext->setContextMenuPolicy(Qt::CustomContextMenu);
+    connect(m_ext, &QWidget::customContextMenuRequested, this, &MainWindow::extContextMenu);
     m_ext->setMinimumWidth(250);
     m_extPanel->hide();
     m_ext->hide();
@@ -686,6 +683,41 @@ void MainWindow::updatePresenceIcons()
             break;
         }
     }
+}
+
+void MainWindow::setTakeover(const QString &prefix, const QStringList &extensions)
+{
+    m_takeoverPrefix = prefix;
+    m_takeoverExt = extensions;
+}
+
+// context menu of the extension list: what makes sense for this extension right now
+void MainWindow::extContextMenu(const QPoint &pos)
+{
+    QListWidgetItem *it = m_ext->itemAt(pos);
+    if (!it)
+        return;
+    const QString ext = it->data(ExtNumberRole).toString();
+    const Engine::Presence st = m_presence.value(ext, Engine::Presence::Unknown);
+    QMenu menu(this);
+    if (m_state == Engine::CallState::Idle && m_registered) {
+        // take over the extension's call: the server connects its caller to us (e.g. **8300)
+        if (st == Engine::Presence::Busy && !m_takeoverPrefix.isEmpty()
+            && (m_takeoverExt.isEmpty() || m_takeoverExt.contains(ext))) {
+            menu.addAction(QIcon::fromTheme(QStringLiteral("call-start")), i18n("Take over call from %1", ext), this,
+                           [this, ext] { Q_EMIT dialRequested(m_takeoverPrefix + ext); });
+        }
+        menu.addAction(QIcon::fromTheme(QStringLiteral("call-start")), i18n("Call %1", ext), this,
+                       [this, ext] { Q_EMIT dialRequested(ext); });
+    } else if (m_state == Engine::CallState::Established && m_consult == Engine::CallState::Idle) {
+        QAction *now = menu.addAction(QIcon::fromTheme(QStringLiteral("call-transfer")), i18n("Connect call to %1 now", ext), this,
+                                      [this, ext] { Q_EMIT blindTransferRequested(ext); });
+        now->setEnabled(st != Engine::Presence::Offline);
+        menu.addAction(QIcon::fromTheme(QStringLiteral("call-transfer")), i18n("Transfer to %1…", ext), this,
+                       [this, ext] { Q_EMIT transferRequested(ext); });
+    }
+    if (!menu.isEmpty())
+        menu.exec(m_ext->viewport()->mapToGlobal(pos));
 }
 
 void MainWindow::setDnd(bool on, bool bySystem)

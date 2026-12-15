@@ -86,6 +86,12 @@ private:
     QList<PhonebookEntry> m_autoEntries;
     QSet<QString> m_notOffered; // the server offers no presence for these (remembered for a week)
     QTimer *m_extRefresh = nullptr;
+    // phonebook not reachable (e.g. no network at login): retry 10 s, 30 s, 1, 2, then every 5 min,
+    // and right away when SIP registers again; the error line disappears with the first success
+    QTimer *m_pbRetry = nullptr;
+    int m_pbRetryStep = 0;
+    bool m_pbFailed = false;
+    void retryPhonebook();
     QString m_consultName, m_consultNumber;
     QPixmap m_consultPhoto;
     QPointer<Desktop::Notification> m_waitNote;

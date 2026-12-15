@@ -37,6 +37,7 @@ public:
     void setCodec(const QString &codec);
     void setPeerPhoto(const QPixmap &photo); // null pixmap hides it
     void setVoicemail(int newMessages, bool configured);
+    void setTakeover(const QString &prefix, const QStringList &extensions); // empty prefix: off
 
 Q_SIGNALS:
     void dialRequested(const QString &target);
@@ -46,6 +47,7 @@ Q_SIGNALS:
     void holdToggled(bool on);
     void dtmf(const QString &digit);
     void transferRequested(const QString &target); // empty: ask for the target
+    void blindTransferRequested(const QString &target); // connect right away, without the transfer dialog
     void consultCompleteRequested();
     void consultAbortRequested();
     void acceptWaitingRequested();
@@ -77,6 +79,7 @@ private:
     void equalizeKeypad(); // all six grid columns equally wide: keys never depend on the buttons below
     void saveGeometryNow();
     void updateTransferButtons();
+    void extContextMenu(const QPoint &pos);
 
     QLabel *m_reg, *m_status, *m_pbError, *m_codec, *m_photo, *m_peerName, *m_duration;
     QWidget *m_peerBox;
@@ -107,6 +110,8 @@ private:
     int m_heightBeforeCall = -1;
     int m_extShow = 0; // 0 all, 1 online (free or busy), 2 only free
     QHash<QString, Engine::Presence> m_presence;
+    QString m_takeoverPrefix;
+    QStringList m_takeoverExt;
     Engine::CallState m_consult = Engine::CallState::Idle;
     QPushButton *m_call = nullptr, *m_hangup = nullptr;
     QToolButton *m_mute, *m_hold, *m_vm, *m_transfer;

@@ -19,6 +19,10 @@ struct Settings {
     QStringList watched; // extensions shown with presence status (automatic mode: additional ones)
     bool watchAuto = false;   // extensions = phonebook entries with internal numbers
     int watchMaxDigits = 5;   // internal number: 2..watchMaxDigits digits
+    // taking over a call from another extension: the server code dialled before the extension (e.g. "**" -> **8300),
+    // offered in the extension list's context menu for these extensions while they are busy; empty prefix: off
+    QString takeoverPrefix;
+    QStringList takeoverExtensions; // empty: all extensions
     QString dtmfMode;  // rtpevent | info | auto
     bool preferIpv6 = false;
     bool keepAlive = true;
@@ -48,6 +52,7 @@ public:
 private:
     QLineEdit *m_voicemail;
     QLineEdit *m_watched;
+    QLineEdit *m_takeoverPrefix, *m_takeoverExt;
     class QCheckBox *m_watchAuto;
     class QSpinBox *m_watchDigits;
     QLineEdit *m_user, *m_server, *m_display, *m_password, *m_ldapUri, *m_ldapBase;
